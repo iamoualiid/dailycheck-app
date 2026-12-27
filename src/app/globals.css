@@ -1,0 +1,86 @@
+@import "tailwindcss";
+
+/* Obsidian Minimal. The app is always dark. */
+@theme {
+  --color-canvas: #09090b;
+  --color-surface: #121216;
+  --color-nested: #1b1b22;
+  --color-nested-hover: #24242d;
+
+  --color-line: rgb(255 255 255 / 0.08);
+  --color-line-soft: rgb(255 255 255 / 0.06);
+  --color-line-strong: rgb(255 255 255 / 0.1);
+  /* Outlines that carry meaning, such as an empty checkbox. At least 3:1 on every surface. */
+  --color-control: #71717a;
+
+  --color-ink: #f4f4f5;
+  --color-soft: #e4e4e7;
+  --color-secondary: #a1a1aa;
+  /* Lighter than --color-control, which is too dim for small text: at least 4.5:1 on every surface. */
+  --color-muted: #8b8b95;
+
+  --color-primary: #10b981;
+  --color-primary-hover: #34d399;
+  --color-on-primary: #042016;
+  --color-danger: #fb7185;
+  --color-danger-fill: #f43f5e;
+
+  --color-hygiene: #38bdf8;
+  --color-build: #818cf8;
+  --color-protein: #34d399;
+  --color-carbs: #fbbf24;
+  --color-wardrobe: #a78bfa;
+}
+
+@theme inline {
+  --font-sans: var(--font-archivo);
+  --color-day: var(--day);
+}
+
+/* Follows the day type on Today: the directive's bar and the score ring. */
+:root {
+  --day: var(--color-secondary);
+}
+[data-day="gym"] {
+  --day: #fb923c;
+}
+[data-day="cardio"] {
+  --day: #e879f9;
+}
+[data-day="rest"] {
+  --day: #60a5fa;
+}
+
+@layer base {
+  html {
+    color-scheme: dark;
+    background: var(--color-canvas);
+    color: var(--color-ink);
+    font-variant-numeric: tabular-nums;
+    -webkit-tap-highlight-color: transparent;
+  }
+  :focus-visible {
+    outline: 2px solid var(--color-primary);
+    outline-offset: 2px;
+    box-shadow: 0 0 0 6px rgb(16 185 129 / 0.22);
+  }
+}
+
+/* For a label whose input is visually hidden: shows the input's focus on the label. */
+@utility focus-ring-within {
+  &:has(:focus-visible) {
+    outline: 2px solid var(--color-primary);
+    outline-offset: 2px;
+    box-shadow: 0 0 0 6px rgb(16 185 129 / 0.22);
+  }
+}
+
+/* Android's gesture area. */
+@utility pb-safe {
+  padding-bottom: env(safe-area-inset-bottom);
+}
+
+/* Height of the mobile tab bar including the gesture area. */
+@utility pb-tabbar {
+  padding-bottom: calc(6rem + env(safe-area-inset-bottom));
+}
